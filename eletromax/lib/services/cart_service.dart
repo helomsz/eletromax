@@ -17,9 +17,16 @@ class CartService {
     final items = await getItems();
 
     final index = items.indexWhere((e) => e['id'] == product['id']);
+    // em python seria assim:
+    // if index >= 0:
+    //     items[index]['quantity'] = items[index].get('quantity', 1) + 1
     if (index >= 0) {
       items[index]['quantity'] = (items[index]['quantity'] ?? 1) + 1;
     } else {
+      // else:
+      //     item = dict(product)
+      //     item['quantity'] = 1
+      //     items.append(item)
       final item = Map<String, dynamic>.from(product);
       item['quantity'] = 1;
       items.add(item);
